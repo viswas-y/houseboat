@@ -9,8 +9,8 @@ export function Footer() {
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Anchor className="h-6 w-6 text-primary" />
-              <span className="font-serif text-xl font-bold tracking-tight">
-                Alleppey
+              <span className="font-serif text-xl font-bold tracking-tight uppercase">
+                kayal<span className="text-[#86efac] font-normal lowercase italic">yathra</span>
               </span>
             </Link>
             <p className="text-sm text-muted-foreground mb-4">

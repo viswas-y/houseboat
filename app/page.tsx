@@ -7,75 +7,33 @@ import { Star, ShieldCheck, MapPin, Clock, Users, Anchor, ChevronRight, HelpCirc
 export default function Home() {
   return (
     <div className="flex flex-col bg-background text-foreground min-h-screen">
-      {/* Editorial Asymmetric Hero Section */}
-      <section className="relative w-full min-h-[90vh] py-16 flex items-center overflow-hidden border-b border-border bg-gradient-to-br from-background to-muted/30">
-        <div className="container mx-auto px-4 md:px-6 z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            {/* Left Column: Typography & CTAs */}
-            <div className="lg:col-span-7 space-y-8 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-semibold uppercase tracking-wider">
-                <Anchor className="h-3.5 w-3.5 animate-pulse" />
-                Alleppey's Finest Backwater Escapes
-              </div>
-              
-              <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-foreground leading-[1.1] max-w-2xl">
-                Where the sky kisses the <span className="text-secondary italic font-normal">serene waters</span>.
-              </h1>
-              
-              <p className="text-lg md:text-xl text-muted-foreground max-w-xl font-light leading-relaxed">
-                Journey through the emerald canals of Alappuzha. Private luxury houseboats, traditional shikaras, and scenic adventures curated by verified local captains.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
-                <Button size="lg" className="text-base px-8 h-14 bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5">
-                  Book via WhatsApp
-                </Button>
-                <Link href="/house-boats" className="w-full sm:w-auto">
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto text-base px-8 h-14 border-primary/30 text-foreground hover:bg-muted/50 backdrop-blur-sm transition-all">
-                    Explore Our Fleet
-                  </Button>
-                </Link>
-              </div>
-              
-              {/* Trust Badges */}
-              <div className="pt-8 grid grid-cols-3 gap-6 border-t border-border max-w-md">
-                <div>
-                  <p className="text-3xl font-serif font-bold text-secondary">15+</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Years Running</p>
-                </div>
-                <div>
-                  <p className="text-3xl font-serif font-bold text-secondary">4.9★</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Guest Rating</p>
-                </div>
-                <div>
-                  <p className="text-3xl font-serif font-bold text-secondary">12k+</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Happy Guests</p>
-                </div>
-              </div>
-            </div>
-            
-            {/* Right Column: Editorial Overlapping Images */}
-            <div className="lg:col-span-5 relative h-[500px] w-full hidden md:block">
-              {/* Main large image */}
-              <div className="absolute top-0 right-0 w-[80%] h-[380px] rounded-3xl overflow-hidden shadow-2xl border-4 border-background transform rotate-1 hover:rotate-0 transition-transform duration-500">
-                <div 
-                  className="w-full h-full bg-cover bg-center"
-                  style={{ backgroundImage: `url('https://images.unsplash.com/photo-1593693397690-362bc1788bc5?q=80&w=1200&auto=format&fit=crop')` }}
-                />
-              </div>
-              {/* Overlapping secondary image */}
-              <div className="absolute bottom-4 left-0 w-[60%] h-[240px] rounded-3xl overflow-hidden shadow-2xl border-4 border-background transform -rotate-3 hover:rotate-0 transition-transform duration-500 z-10">
-                <div 
-                  className="w-full h-full bg-cover bg-center"
-                  style={{ backgroundImage: `url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=800&auto=format&fit=crop')` }}
-                />
-              </div>
-              {/* Accents */}
-              <div className="absolute top-12 left-12 w-24 h-24 border-2 border-primary/20 rounded-full -z-10" />
-              <div className="absolute bottom-24 right-4 w-12 h-12 bg-secondary/10 rounded-xl transform rotate-45 -z-10" />
-            </div>
-
+      {/* Centered Full-Bleed Hero Section (Kudanil Explorer Model) */}
+      <section className="relative w-full h-[95vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-black/40 z-10" />
+          <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1593693397690-362bc1788bc5?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center" />
+        </div>
+        
+        <div className="container relative z-20 px-4 md:px-6 text-center text-white space-y-8">
+          <span className="inline-block px-4 py-1.5 text-xs font-semibold uppercase tracking-widest bg-white/10 border border-white/20 rounded-full backdrop-blur-sm">
+            alleppey, kerala
+          </span>
+          <h1 className="font-serif text-5xl md:text-8xl font-bold tracking-tight leading-[1.05] max-w-5xl mx-auto drop-shadow-sm">
+            Adventure For The <span className="italic font-normal text-[#86efac]">Restless Soul</span>
+          </h1>
+          <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto font-light leading-relaxed drop-shadow-sm">
+            Set sail aboard a private luxury expedition houseboat to the furthest reaches of Vembanad Lake...
+          </p>
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <Button size="lg" className="w-full sm:w-auto text-base px-8 h-14 bg-white text-black hover:bg-white/90 shadow-lg transition-all hover:-translate-y-0.5 font-medium rounded-full">
+              Book on WhatsApp
+            </Button>
+            <Link href="/house-boats" className="w-full sm:w-auto">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto text-base px-8 h-14 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm transition-all rounded-full">
+                Explore Fleet
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
