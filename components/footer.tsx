@@ -20,8 +20,8 @@ export function Footer() {
           {/* Logo & Tagline */}
           <div className="flex flex-col items-center md:items-start gap-1">
             <Link href="/" className="flex items-center gap-2">
-              <span className="font-serif text-2xl font-bold tracking-tight uppercase text-white">
-                kayal<span className="text-[#86efac] font-normal lowercase italic">yathra</span>
+              <span className="font-space-grotesk text-2xl font-bold tracking-wider uppercase text-white">
+                kayal<span className="text-[#86efac] font-space-grotesk lowercase">yathra</span>
               </span>
             </Link>
             <p className="text-[10px] text-white/50 tracking-wider uppercase">Made for Backwater Lovers 🌴</p>

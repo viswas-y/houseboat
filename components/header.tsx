@@ -7,6 +7,7 @@ import { Menu } from "lucide-react"
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,13 +36,11 @@ export function Header() {
             : "w-full text-white h-20 px-4 md:px-6"
         }`}
       >
-        <Link href="/" className="flex items-center gap-2">
-          <span className={`font-serif text-2xl font-bold tracking-tight uppercase transition-colors duration-300 ${
-            isScrolled ? "text-zinc-900 dark:text-white" : "text-white"
+        <Link href="/" className="flex items-center gap-2 pl-4 md:pl-8">
+          <span className={`font-space-grotesk text-2xl font-bold tracking-wider uppercase transition-colors duration-300 ${
+            isScrolled ? "text-black" : "text-white"
           }`}>
-            kayal<span className={`font-normal lowercase italic transition-colors duration-300 ${
-              isScrolled ? "text-primary" : "text-[#86efac]"
-            }`}>yathra</span>
+            kayal<span className="font-space-grotesk lowercase text-[#86efac]">yathra</span>
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
@@ -82,14 +81,48 @@ export function Header() {
               Book on WhatsApp
             </Button>
           </Link>
-          <Button variant="ghost" size="icon" className={`md:hidden ${
-            isScrolled ? "text-zinc-800 hover:bg-zinc-100 dark:text-white dark:hover:bg-zinc-800" : "text-white hover:bg-white/10"
-          }`}>
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className={`md:hidden ${
+              isScrolled ? "text-zinc-800 hover:bg-zinc-100 dark:text-white dark:hover:bg-zinc-800" : "text-white hover:bg-white/10"
+            }`}
+          >
             <Menu className="h-6 w-6" />
             <span className="sr-only">Toggle Menu</span>
           </Button>
         </div>
       </div>
+
+      {/* Mobile Menu Dropdown */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden mt-2 mx-4 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md rounded-2xl shadow-xl border border-border/20 p-5 flex flex-col gap-4 text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+          <Link href="/house-boats" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary transition-colors py-2 border-b border-border/10">
+            Houseboats
+          </Link>
+          <Link href="/sharing-houseboat" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary transition-colors py-2 border-b border-border/10">
+            Sharing
+          </Link>
+          <Link href="/shikara" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary transition-colors py-2 border-b border-border/10">
+            Shikara
+          </Link>
+          <Link href="/kayaking" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary transition-colors py-2 border-b border-border/10">
+            Kayaking
+          </Link>
+          <Link href="/gallery" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary transition-colors py-2 border-b border-border/10">
+            Gallery
+          </Link>
+          <Link href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-primary transition-colors py-2">
+            Contact
+          </Link>
+          <Link href="https://wa.me/919747362645" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="pt-2">
+            <Button className="w-full bg-[#22c55e] text-white hover:bg-[#16a34a] rounded-full py-5">
+              Book on WhatsApp
+            </Button>
+          </Link>
+        </div>
+      )}
     </header>
   )
 }

@@ -25,7 +25,7 @@ export default function Home() {
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{ 
-            backgroundImage: `url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1600&auto=format&fit=crop')`,
+            backgroundImage: `url('https://images.unsplash.com/photo-1593693411515-c20261bcad6e?q=80&w=1600&auto=format&fit=crop')`,
           }}
         />
         {/* Overlay */}
@@ -54,21 +54,16 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div className="space-y-4">
-              <h2 className="font-serif text-4xl md:text-5xl font-bold tracking-tight">
-                Choose Your <span className="text-primary italic">Backwater Vessel</span>
+              <h2 className="font-bebas text-5xl md:text-6xl tracking-wide">
+                Choose Your <span className="text-primary">Backwater Vessel</span>
               </h2>
               <p className="text-muted-foreground max-w-xl">
                 Every boat is privately operated, fully certified, and curated for absolute comfort and unforgettable vistas.
               </p>
             </div>
-            <Link href="/gallery">
-              <Button variant="ghost" className="group font-medium text-primary hover:text-primary/80">
-                View Full Gallery <ChevronRight className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 md:gap-8 max-w-5xl mx-auto">
+          <div className="flex flex-nowrap overflow-x-auto justify-start gap-6 md:gap-8 pb-4 scrollbar-hide">
             {[
               {
                 title: "Private Houseboats",
@@ -130,7 +125,7 @@ export default function Home() {
               const currentTierIdx = activeTiers[idx] ?? 0;
               const currentTier = item.tiers[currentTierIdx];
               return (
-                <Card key={idx} className="group overflow-hidden rounded-[16px] sm:rounded-[24px] border border-border/40 bg-white dark:bg-zinc-900 p-2.5 sm:p-4 hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
+                <Card key={idx} className="group overflow-hidden rounded-[16px] sm:rounded-[24px] border border-border/40 bg-white dark:bg-zinc-900 p-4 sm:p-6 hover:shadow-xl transition-all duration-500 flex flex-col justify-between w-full min-w-[260px] max-w-[300px] md:min-w-[300px] md:max-w-[380px] md:w-[350px] shrink-0">
                   <div>
                     {/* Image container inside the card with padding */}
                     <div className="relative aspect-[16/9] overflow-hidden rounded-lg sm:rounded-xl mb-2 sm:mb-3.5 shadow-sm">
@@ -226,8 +221,8 @@ export default function Home() {
             <span className="text-xs font-semibold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1.5 rounded-full">
               visual stories
             </span>
-            <h2 className="font-serif text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-              Reflections of <span className="text-primary italic font-normal">Alleppey</span>
+            <h2 className="font-bebas text-5xl md:text-6xl tracking-wide text-foreground">
+              Reflections of <span className="text-primary">Alleppey</span>
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
               A collection of moments captured along the peaceful lagoons, canals, and coconut groves of Kerala.
@@ -281,8 +276,8 @@ export default function Home() {
             <span className="text-xs font-semibold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1.5 rounded-full">
               kerala backwaters
             </span>
-            <h2 className="font-serif text-3xl md:text-5xl font-bold tracking-tight text-foreground">
-              A Glimpse of the <span className="text-primary italic font-normal">Lagoon Journey</span>
+            <h2 className="font-bebas text-4xl md:text-6xl tracking-wide text-foreground">
+              A Glimpse of the <span className="text-primary">Lagoon Journey</span>
             </h2>
             <p className="text-muted-foreground text-sm max-w-md mx-auto">
               Take a drone tour across Vembanad Lake and watch our traditional vessels set sail.
@@ -311,8 +306,8 @@ export default function Home() {
             <span className="text-xs font-semibold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1.5 rounded-full">
               guest diaries
             </span>
-            <h2 className="font-serif text-3xl md:text-5xl font-bold tracking-tight text-foreground">
-              What Our <span className="text-primary italic font-normal">Guests Say</span>
+            <h2 className="font-bebas text-4xl md:text-6xl tracking-wide text-foreground">
+              What Our <span className="text-primary">Guests Say</span>
             </h2>
             <p className="text-muted-foreground text-sm max-w-md mx-auto">
               Honest reviews from travelers who experienced Alappuzha with us.
@@ -380,9 +375,9 @@ export default function Home() {
             
             {/* Left Block */}
             <div className="space-y-8">
-              <h2 className="font-serif text-4xl md:text-5xl font-bold leading-tight text-foreground">
+              <h2 className="font-bebas text-5xl md:text-6xl leading-tight tracking-wide text-foreground">
                 Authentic journeys, <br/>
-                <span className="text-secondary italic font-normal">transparent local prices</span>.
+                <span className="text-secondary">transparent local prices</span>.
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed">
                 By booking directly through Alappuzha Backwater Experiences, you support local captains and boat owners. We guarantee middleman-free pricing and fully verified safety credentials.
@@ -434,8 +429,8 @@ export default function Home() {
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6 max-w-4xl">
           <div className="text-center mb-16 space-y-4">
-            <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground">
-              Frequently Asked <span className="text-primary italic">Questions</span>
+            <h2 className="font-bebas text-5xl md:text-6xl tracking-wide text-foreground">
+              Frequently Asked <span className="text-primary">Questions</span>
             </h2>
             <p className="text-muted-foreground">
               Top questions answered by our local boat captains.
