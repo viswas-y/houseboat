@@ -6,7 +6,7 @@ export default function HouseBoatsPage() {
   return (
     <div className="flex-1 bg-background text-foreground">
       {/* Banner / Header */}
-      <div className="relative py-24 bg-muted/30 border-b border-border overflow-hidden">
+      <div className="relative pt-32 pb-20 bg-muted/30 border-b border-border overflow-hidden">
         <div className="absolute inset-0 opacity-15 bg-[url('https://images.unsplash.com/photo-1593693397690-362bc1788bc5?q=80&w=1200&auto=format&fit=crop')] bg-cover bg-center -z-10" />
         <div className="container mx-auto px-4 md:px-6 space-y-4">
           <Link href="/" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
@@ -101,13 +101,15 @@ export default function HouseBoatsPage() {
               </div>
 
               <div className="space-y-4 pt-2">
-                <Button className="w-full text-base h-12 bg-primary text-white hover:bg-primary/95 transition-all shadow-md shadow-primary/10">
-                  Book on WhatsApp
-                </Button>
+                <Link href="https://wa.me/919747362645" target="_blank" rel="noopener noreferrer">
+                  <Button className="w-full text-base h-12 bg-primary text-white hover:bg-primary/95 transition-all shadow-md shadow-primary/10 cursor-pointer">
+                    Book on WhatsApp
+                  </Button>
+                </Link>
                 
                 <div className="text-center">
                   <span className="text-xs text-muted-foreground">or call us directly at</span>
-                  <p className="font-serif font-bold text-foreground text-sm mt-0.5">+91 98765 43210</p>
+                  <p className="font-serif font-bold text-foreground text-sm mt-0.5">+91 97473 62645</p>
                 </div>
               </div>
 

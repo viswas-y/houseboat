@@ -1,37 +1,48 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Star, ShieldCheck, MapPin, Clock, Users, Anchor, ChevronRight, HelpCircle } from "lucide-react"
+import { Star, ShieldCheck, MapPin, Clock, Users, Anchor, ChevronRight, HelpCircle, ChevronDown, ChevronUp } from "lucide-react"
 
 export default function Home() {
+  const [activeTiers, setActiveTiers] = useState<Record<number, number>>({
+    0: 2, // Luxury for Private Houseboats
+    1: 1, // Double for Sharing Houseboats
+    2: 1, // 2 Hours for Shikara Rides
+    3: 0, // Sunrise for Kayaking Tours
+    4: 1, // 30 Mins for Speedboat Tours
+  });
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
   return (
     <div className="flex flex-col bg-background text-foreground min-h-screen">
-      {/* Centered Full-Bleed Hero Section (Kudanil Explorer Model) */}
-      <section className="relative w-full h-[95vh] min-h-[600px] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-black/40 z-10" />
-          <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1593693397690-362bc1788bc5?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center" />
-        </div>
-        
-        <div className="container relative z-20 px-4 md:px-6 text-center text-white space-y-8">
-          <span className="inline-block px-4 py-1.5 text-xs font-semibold uppercase tracking-widest bg-white/10 border border-white/20 rounded-full backdrop-blur-sm">
-            alleppey, kerala
-          </span>
-          <h1 className="font-serif text-5xl md:text-8xl font-bold tracking-tight leading-[1.05] max-w-5xl mx-auto drop-shadow-sm">
-            Adventure For The <span className="italic font-normal text-[#86efac]">Restless Soul</span>
-          </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto font-light leading-relaxed drop-shadow-sm">
-            Set sail aboard a private luxury expedition houseboat to the furthest reaches of Vembanad Lake...
+      {/* Static Hero Section */}
+      <section className="relative w-full h-[90vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ 
+            backgroundImage: `url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1600&auto=format&fit=crop')`,
+          }}
+        />
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/40 z-10" />
+
+        {/* Content */}
+        <div className="container mx-auto px-4 md:px-6 text-center relative z-20 max-w-3xl flex flex-col items-center justify-center space-y-6">
+          <p className="text-white/90 text-sm md:text-base max-w-xl mx-auto font-medium leading-relaxed drop-shadow-sm">
+            A premium houseboat website helping users book luxury backwater stays, shikara sunset cruises, and village kayaking tours in Alappuzha.
           </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Button size="lg" className="w-full sm:w-auto text-base px-8 h-14 bg-white text-black hover:bg-white/90 shadow-lg transition-all hover:-translate-y-0.5 font-medium rounded-full">
-              Book on WhatsApp
-            </Button>
-            <Link href="/house-boats" className="w-full sm:w-auto">
-              <Button size="lg" variant="outline" className="w-full sm:w-auto text-base px-8 h-14 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm transition-all rounded-full">
-                Explore Fleet
+          <h1 className="font-sans text-5xl md:text-7xl font-extrabold text-white leading-tight tracking-tight drop-shadow-md">
+            Explore the world <br /> with us
+          </h1>
+          <div className="pt-4">
+            <Link href="https://wa.me/919747362645" target="_blank" rel="noopener noreferrer">
+              <Button size="lg" className="px-10 h-14 text-base font-semibold bg-[#22c55e] text-white hover:bg-[#16a34a] shadow-lg rounded-full transition-all duration-300 transform hover:scale-105 cursor-pointer">
+                Book Now
               </Button>
             </Link>
           </div>
@@ -57,75 +68,304 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 gap-3 md:gap-8 max-w-5xl mx-auto">
             {[
               {
                 title: "Private Houseboats",
                 desc: "The ultimate luxury. Overnight stays through scenic lakes with a private captain and personal chef serving authentic Kerala cuisine.",
-                price: "₹12,000 / night",
                 tag: "Deluxe, Premium & Luxury Tiers",
                 image: "https://images.unsplash.com/photo-1593693411515-c20261bcad6e?q=80&w=800&auto=format&fit=crop",
-                href: "/house-boats"
+                href: "/house-boats",
+                metricLabel: "Luxury & Comfort Scale",
+                tiers: [
+                  { name: "Deluxe", price: "₹12,000 / night", rating: 65 },
+                  { name: "Premium", price: "₹15,000 / night", rating: 80 },
+                  { name: "Luxury", price: "₹18,000 / night", rating: 90 },
+                  { name: "Ultra Lux", price: "₹25,000 / night", rating: 100 }
+                ]
               },
               {
                 title: "Sharing Houseboats",
                 desc: "An affordable luxury experience. Book a private double bedroom within a shared premium houseboat. Shared dining, private retreat.",
-                price: "₹3,500 / person",
                 tag: "Budget-Friendly Luxury",
                 image: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab4?q=80&w=800&auto=format&fit=crop",
-                href: "/sharing-houseboat"
+                href: "/sharing-houseboat",
+                metricLabel: "Value & Space Index",
+                tiers: [
+                  { name: "Single", price: "₹3,500 / night", rating: 50 },
+                  { name: "Double", price: "₹6,000 / night", rating: 75 },
+                  { name: "Triple", price: "₹8,500 / night", rating: 90 },
+                  { name: "Family", price: "₹11,000 / night", rating: 95 }
+                ]
               },
               {
                 title: "Shikara Rides",
                 desc: "Traditional open-air wooden boats. Ideal for exploring narrower canals and villages during the golden hours of the day.",
-                price: "₹1,500 / hour",
                 tag: "Best for Village Tours",
                 image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=800&auto=format&fit=crop",
-                href: "/shikara"
+                href: "/shikara",
+                metricLabel: "Backwater Access Factor",
+                tiers: [
+                  { name: "1 Hour", price: "₹1,500 / hour", rating: 40 },
+                  { name: "2 Hours", price: "₹2,800 / tour", rating: 70 },
+                  { name: "3 Hours", price: "₹3,900 / tour", rating: 85 },
+                  { name: "Half Day", price: "₹6,000 / tour", rating: 95 }
+                ]
               },
               {
                 title: "Kayaking Tours",
                 desc: "Paddle your way through narrow, quiet canals that big boats can't reach. Immerse yourself in local life at a peaceful pace.",
-                price: "₹999 / person",
                 tag: "Eco-Adventure",
                 image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop",
-                href: "/kayaking"
-              },
-              {
-                title: "Speedboat Tours",
-                desc: "Feel the rush across the wide expanses of Vembanad Lake. Perfect for fast-paced sightseeing and thrilling waterscapes.",
-                price: "₹2,500 / ride",
-                tag: "High Velocity",
-                image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=800&auto=format&fit=crop",
-                href: "/speedboat"
+                href: "/kayaking",
+                metricLabel: "Adventure & Fitness Scale",
+                tiers: [
+                  { name: "Sunrise", price: "₹999 / person", rating: 85 },
+                  { name: "Sunset", price: "₹1,200 / person", rating: 90 },
+                  { name: "Canal Tour", price: "₹1,500 / person", rating: 75 },
+                  { name: "Full Day", price: "₹2,500 / person", rating: 98 }
+                ]
               }
-            ].map((item, idx) => (
-              <Card key={idx} className="group overflow-hidden rounded-3xl border border-border/60 bg-muted/20 hover:bg-muted/40 transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-md">
-                <div>
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <div 
-                      className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                      style={{ backgroundImage: `url(${item.image})` }}
-                    />
-                    <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-sm text-xs font-semibold px-3 py-1 rounded-full text-secondary">
-                      {item.tag}
+            ].map((item, idx) => {
+              const currentTierIdx = activeTiers[idx] ?? 0;
+              const currentTier = item.tiers[currentTierIdx];
+              return (
+                <Card key={idx} className="group overflow-hidden rounded-[16px] sm:rounded-[24px] border border-border/40 bg-white dark:bg-zinc-900 p-2.5 sm:p-4 hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
+                  <div>
+                    {/* Image container inside the card with padding */}
+                    <div className="relative aspect-[16/9] overflow-hidden rounded-lg sm:rounded-xl mb-2 sm:mb-3.5 shadow-sm">
+                      <div 
+                        className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                        style={{ backgroundImage: `url(${item.image})` }}
+                      />
+                      <div className="absolute top-2 left-2 bg-background/90 backdrop-blur-sm text-[8px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full text-secondary">
+                        {item.tag}
+                      </div>
+                    </div>
+
+                    {/* Title & Info icon */}
+                    <div className="flex items-center justify-between mb-1.5">
+                      <h3 className="font-serif text-sm sm:text-lg md:text-xl font-bold text-foreground leading-tight line-clamp-1">{item.title}</h3>
+                      <HelpCircle className="h-3.5 w-3.5 sm:h-4.5 sm:w-4.5 text-muted-foreground/60 hover:text-primary transition-colors cursor-pointer" />
+                    </div>
+
+                    {/* Description (Hidden on mobile for neater card size) */}
+                    <p className="hidden sm:block text-muted-foreground text-xs leading-relaxed mb-4 line-clamp-2">{item.desc}</p>
+
+                    {/* Pill selectors */}
+                    <div className="flex flex-wrap gap-1 mb-3 sm:mb-5">
+                      {item.tiers.map((tier, tIdx) => {
+                        const isActive = currentTierIdx === tIdx;
+                        return (
+                          <button
+                            key={tIdx}
+                            onClick={() => setActiveTiers(prev => ({ ...prev, [idx]: tIdx }))}
+                            className={`text-[9px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-3.5 sm:py-1.5 rounded-full transition-all cursor-pointer ${
+                              isActive 
+                                ? "bg-[#22c55e] text-white shadow-sm" 
+                                : "bg-muted/10 border border-border/40 text-muted-foreground hover:bg-muted/20"
+                            }`}
+                          >
+                            {tier.name}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Progress Bar (Progression globale style) */}
+                    <div className="space-y-1 mb-3 sm:mb-5">
+                      <div className="flex justify-between items-center text-[9px] sm:text-[11px] font-semibold text-foreground/80">
+                        <span>{item.metricLabel}</span>
+                      </div>
+                      <div className="relative w-full h-7 sm:h-9 bg-zinc-100 dark:bg-zinc-800/80 rounded-full p-0.5 sm:p-1 flex items-center">
+                        {/* Striped Green progress fill */}
+                        <div 
+                          className="h-full rounded-full transition-all duration-500 relative flex items-center"
+                          style={{ 
+                            width: `${currentTier.rating}%`,
+                            background: "repeating-linear-gradient(45deg, #22c55e, #22c55e 8px, #16a34a 8px, #16a34a 16px)",
+                            minWidth: "1.75rem"
+                          }}
+                        >
+                          {/* White circle handle */}
+                          <div className="w-4 h-4 sm:w-6 sm:h-6 bg-white rounded-full shadow-md absolute right-0.5 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none" />
+                        </div>
+                        {/* Percentage label on the right */}
+                        <span className="absolute right-2 sm:right-3.5 text-[9px] sm:text-[11px] font-bold text-foreground">
+                          {currentTier.rating} %
+                        </span>
+                      </div>
                     </div>
                   </div>
-                  <CardContent className="p-6 space-y-3">
-                    <h3 className="font-serif text-2xl font-bold text-foreground">{item.title}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">{item.desc}</p>
-                  </CardContent>
-                </div>
-                <div className="p-6 pt-0 flex items-center justify-between border-t border-border/40 mt-4">
-                  <div>
-                    <p className="text-xs text-muted-foreground">Starting from</p>
-                    <p className="font-serif font-bold text-primary text-lg">{item.price}</p>
+
+                  {/* Footer Details & Button */}
+                  <div className="pt-2 sm:pt-3 flex items-center justify-between border-t border-border/30 mt-auto">
+                    <div>
+                      <p className="text-[8px] sm:text-[9px] uppercase tracking-wider text-muted-foreground font-semibold">Starting from</p>
+                      <p className="font-serif font-bold text-primary text-xs sm:text-base md:text-lg transition-all duration-300">
+                        {currentTier.price}
+                      </p>
+                    </div>
+                    <Link href={item.href}>
+                      <Button variant="outline" size="sm" className="group/btn border-primary/30 text-primary hover:bg-primary hover:text-white transition-all rounded-full px-2.5 py-2 sm:px-4 sm:py-3.5 text-[9px] sm:text-xs">
+                        Details <ChevronRight className="h-3 w-3 ml-1 transition-transform group-hover/btn:translate-x-0.5" />
+                      </Button>
+                    </Link>
                   </div>
-                  <Link href={item.href}>
-                    <Button variant="outline" size="sm" className="group/btn border-primary/30 text-primary hover:bg-primary hover:text-white transition-all">
-                      Details <ChevronRight className="h-4 w-4 ml-1 transition-transform group-hover/btn:translate-x-0.5" />
-                    </Button>
-                  </Link>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section className="py-24 bg-background border-t border-border/30">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-16 space-y-4">
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1.5 rounded-full">
+              visual stories
+            </span>
+            <h2 className="font-serif text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+              Reflections of <span className="text-primary italic font-normal">Alleppey</span>
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
+              A collection of moments captured along the peaceful lagoons, canals, and coconut groves of Kerala.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            {[
+              {
+                src: "https://images.unsplash.com/photo-1593693411515-c20261bcad6e?q=80&w=600&auto=format&fit=crop",
+                alt: "Luxury Houseboat",
+                span: "col-span-2 row-span-2 aspect-[4/3] md:aspect-auto"
+              },
+              {
+                src: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=600&auto=format&fit=crop",
+                alt: "Sunset Shikara Cruise",
+                span: "col-span-1 aspect-square"
+              },
+              {
+                src: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=600&auto=format&fit=crop",
+                alt: "Kayaking through canals",
+                span: "col-span-1 aspect-square"
+              },
+              {
+                src: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab4?q=80&w=600&auto=format&fit=crop",
+                alt: "Premium Shared Cabins",
+                span: "col-span-2 aspect-[2/1]"
+              }
+            ].map((img, idx) => (
+              <div 
+                key={idx} 
+                className={`relative overflow-hidden rounded-2xl group shadow-sm border border-border/20 ${img.span}`}
+              >
+                <div 
+                  className="w-full h-full min-h-[160px] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                  style={{ backgroundImage: `url(${img.src})` }}
+                />
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 z-10">
+                  <p className="text-white text-xs font-semibold drop-shadow-sm">{img.alt}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Video Section */}
+      <section className="py-20 bg-muted/30 border-t border-border/30">
+        <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+          <div className="text-center mb-12 space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1.5 rounded-full">
+              kerala backwaters
+            </span>
+            <h2 className="font-serif text-3xl md:text-5xl font-bold tracking-tight text-foreground">
+              A Glimpse of the <span className="text-primary italic font-normal">Lagoon Journey</span>
+            </h2>
+            <p className="text-muted-foreground text-sm max-w-md mx-auto">
+              Take a drone tour across Vembanad Lake and watch our traditional vessels set sail.
+            </p>
+          </div>
+
+          {/* Video Player */}
+          <div className="relative aspect-video rounded-[24px] overflow-hidden shadow-2xl border border-border bg-black group">
+            <video 
+              className="w-full h-full object-cover" 
+              controls 
+              preload="metadata"
+              poster="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?q=80&w=1200&auto=format&fit=crop"
+            >
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-thick-palm-trees-on-a-river-bank-42354-large.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      {/* Client Reviews Section */}
+      <section className="py-20 bg-background border-t border-border/30">
+        <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+          <div className="text-center mb-12 space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1.5 rounded-full">
+              guest diaries
+            </span>
+            <h2 className="font-serif text-3xl md:text-5xl font-bold tracking-tight text-foreground">
+              What Our <span className="text-primary italic font-normal">Guests Say</span>
+            </h2>
+            <p className="text-muted-foreground text-sm max-w-md mx-auto">
+              Honest reviews from travelers who experienced Alappuzha with us.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                name: "Emily Watson",
+                location: "United Kingdom",
+                rating: 5,
+                review: "We booked a private 3-bedroom houseboat for our family. The chef served the most delicious traditional meals, and the sunset cruise on Vembanad Lake was magical.",
+                date: "July 2026",
+                avatar: "EW"
+              },
+              {
+                name: "Rajesh Kumar",
+                location: "Mumbai, India",
+                rating: 5,
+                review: "Outstanding service. The Shikara ride through the narrow canals gave us a real look at village life. Highly recommended for couples seeking quiet romantic tours.",
+                date: "June 2026",
+                avatar: "RK"
+              },
+              {
+                name: "Sarah & David",
+                location: "Germany",
+                rating: 5,
+                review: "The sunrise kayaking tour was an unforgettable eco-adventure. Paddling through peaceful canals with local guides was the highlight of our Kerala trip.",
+                date: "May 2026",
+                avatar: "SD"
+              }
+            ].map((rev, i) => (
+              <Card key={i} className="bg-muted/15 border border-border/40 p-6 rounded-[20px] shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1">
+                    {[...Array(rev.rating)].map((_, idx) => (
+                      <Star key={idx} className="h-4 w-4 fill-current text-[#eab308]" />
+                    ))}
+                  </div>
+                    <span className="text-[10px] text-muted-foreground">{rev.date}</span>
+                  </div>
+                  <p className="text-xs text-foreground/80 leading-relaxed italic">"{rev.review}"</p>
+                </div>
+                <div className="flex items-center gap-3 pt-4 border-t border-border/30 mt-6">
+                  <div className="w-9 h-9 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center text-xs">
+                    {rev.avatar}
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-foreground leading-tight">{rev.name}</h4>
+                    <p className="text-[10px] text-muted-foreground">{rev.location}</p>
+                  </div>
                 </div>
               </Card>
             ))}
@@ -173,7 +413,7 @@ export default function Home() {
                 style={{ backgroundImage: `url('https://images.unsplash.com/photo-1605300227189-98013f9c6d36?q=80&w=1200&auto=format&fit=crop')` }}
               />
               <div className="absolute bottom-6 left-6 right-6 bg-background/95 backdrop-blur-md p-6 rounded-2xl border border-border shadow-lg max-w-sm">
-                <div className="flex items-center gap-1 text-primary mb-2">
+                <div className="flex items-center gap-1 text-[#eab308] mb-2">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <Star key={star} className="h-4 w-4 fill-current" />
                   ))}
@@ -220,15 +460,33 @@ export default function Home() {
                 q: "Can we customize our meal preferences?",
                 a: "Absolutely. Once booked, we coordinate with your chef. You can request vegetarian, vegan, non-spicy, or specific seafood dishes (like Kerala Karimeen Pollichathu)."
               }
-            ].map((faq, i) => (
-              <div key={i} className="p-6 rounded-2xl border border-border/60 bg-muted/15 space-y-2">
-                <h3 className="font-serif text-xl font-bold flex items-start gap-3 text-foreground">
-                  <HelpCircle className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
-                  {faq.q}
-                </h3>
-                <p className="text-muted-foreground text-sm pl-9 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
+            ].map((faq, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <div 
+                  key={i} 
+                  className="p-6 rounded-2xl border border-border/60 bg-muted/15 space-y-2 cursor-pointer transition-all duration-300 hover:bg-muted/25"
+                  onClick={() => setOpenFaq(isOpen ? null : i)}
+                >
+                  <h3 className="font-serif text-lg md:text-xl font-bold flex items-center justify-between gap-3 text-foreground select-none">
+                    <span className="flex items-center gap-3">
+                      <HelpCircle className="h-5 w-5 md:h-6 md:w-6 text-primary flex-shrink-0" />
+                      {faq.q}
+                    </span>
+                    {isOpen ? (
+                      <ChevronUp className="h-5 w-5 text-primary flex-shrink-0" />
+                    ) : (
+                      <ChevronDown className="h-5 w-5 text-muted-foreground/60 flex-shrink-0" />
+                    )}
+                  </h3>
+                  {isOpen && (
+                    <p className="text-muted-foreground text-sm pl-8 md:pl-9 leading-relaxed transition-all duration-300 animate-slide-down">
+                      {faq.a}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
           </div>
           
           <div className="text-center mt-12">

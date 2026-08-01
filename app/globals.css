@@ -20,31 +20,277 @@
 }
 
 :root {
-  --background: #F2EBE5; /* Soft Sand */
-  --foreground: #1A1A1A; /* Charcoal */
-  --primary: #D97736; /* Warm Amber */
+  --background: #E4EBDF; /* Soft Mint */
+  --foreground: #1D2B1B; /* Deep Forest/Charcoal Green */
+  --primary: #29710A; /* Leaf Green */
   --primary-foreground: #FFFFFF;
-  --secondary: #A64024; /* Terracotta */
+  --secondary: #1F5507; /* Darker Leaf Green */
   --secondary-foreground: #FFFFFF;
-  --muted: #E5DCD5;
-  --muted-foreground: #5C5C5C;
-  --border: #D1C6BC;
+  --muted: #D3DCD0; /* Muted Soft Mint */
+  --muted-foreground: #4D5E4C; /* Soft Forest Grey */
+  --border: #C6D2C2; /* Mint-tinted Border */
 }
 
 .dark {
-  --background: #1A1A1A;
-  --foreground: #F2EBE5;
-  --primary: #D97736;
+  --background: #0E1A0C; /* Dark Forest Green background */
+  --foreground: #E4EBDF; /* Soft Mint text */
+  --primary: #469F21; /* Lighter Leaf Green for contrast */
   --primary-foreground: #FFFFFF;
-  --secondary: #A64024;
+  --secondary: #29710A; /* Leaf Green */
   --secondary-foreground: #FFFFFF;
-  --muted: #2A2A2A;
-  --muted-foreground: #A1A1A1;
-  --border: #3A3A3A;
+  --muted: #1B2B19;
+  --muted-foreground: #94A692;
+  --border: #263C24;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
+}
+
+/* Flowmotion Slider Styles */
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 95vh;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.slider-container .carousel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slider-container .carousel .list {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slider-container .carousel .list .item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+/* Default state of slides 3 and 4 (thumbnails) */
+.slider-container .carousel .list .item {
+  width: 180px;
+  height: 270px;
+  position: absolute;
+  bottom: 80px;
+  z-index: 30;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* The first two slides cover the screen */
+.slider-container .carousel .list .item:nth-child(1),
+.slider-container .carousel .list .item:nth-child(2) {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  z-index: 10;
+}
+
+/* Position of thumbnails */
+.slider-container .carousel .list .item:nth-child(3) {
+  left: 65%;
+}
+
+.slider-container .carousel .list .item:nth-child(4) {
+  left: calc(65% + 200px);
+}
+
+.slider-container .carousel .list .item:nth-child(n+5) {
+  left: calc(65% + 400px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Image styling */
+.slider-container .carousel .list .item .hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: scale(1.1);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slider-container .carousel .list .item:nth-child(2) .hero-img.active {
+  transform: scale(1);
+}
+
+/* Dark overlay for full screen items */
+.slider-container .carousel .list .item:nth-child(1)::after,
+.slider-container .carousel .list .item:nth-child(2)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 11;
+}
+
+/* Content styling */
+.slider-container .carousel .list .item .content {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  width: 600px;
+  max-width: 85%;
+  color: #fff;
+  z-index: 20;
+  display: none;
+}
+
+.slider-container .carousel .list .item:nth-child(2) .content {
+  display: block;
+}
+
+.slider-container .carousel .list .item .content .title {
+  font-family: var(--font-serif), serif;
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  opacity: 0;
+  transform: translateY(50px);
+  filter: blur(10px);
+  animation: showContent 0.8s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slider-container .carousel .list .item .content .description {
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  margin-top: 20px;
+  opacity: 0;
+  transform: translateY(50px);
+  filter: blur(10px);
+  animation: showContent 0.8s 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slider-container .carousel .list .item .content .buttons {
+  margin-top: 30px;
+  opacity: 0;
+  transform: translateY(50px);
+  filter: blur(10px);
+  animation: showContent 0.8s 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes showContent {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Arrows controls styling */
+.slider-container .arrows {
+  position: absolute;
+  bottom: 80px;
+  left: 10%;
+  display: flex;
+  gap: 15px;
+  z-index: 100;
+}
+
+.slider-container .arrows button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.slider-container .arrows button:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 1024px) {
+  .slider-container .carousel .list .item:nth-child(3) {
+    left: 75%;
+  }
+  .slider-container .carousel .list .item:nth-child(4) {
+    left: calc(75% + 150px);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .slider-container {
+    height: 85vh;
+    min-height: 500px;
+  }
+  .slider-container .carousel .list .item:nth-child(n+3) {
+    display: none;
+  }
+  .slider-container .carousel .list .item .content {
+    left: 6%;
+    max-width: 88%;
+    width: auto;
+  }
+  .slider-container .carousel .list .item .content .title {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+  .slider-container .carousel .list .item .content .description {
+    font-size: 0.95rem;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+  .slider-container .carousel .list .item .content .buttons {
+    margin-top: 20px;
+  }
+  .slider-container .arrows {
+    bottom: 30px;
+    left: 6%;
+    transform: none;
+  }
+}
+
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 3.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 3.5s ease-in-out infinite;
+  animation-delay: 1.75s;
 }
