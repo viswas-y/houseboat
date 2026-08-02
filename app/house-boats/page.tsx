@@ -26,12 +26,12 @@ export default function HouseBoatsPage() {
           <div className="lg:col-span-8 space-y-12">
             
             {/* Visual Showcase */}
-            <div className="relative h-[400px] rounded-3xl overflow-hidden shadow-md border border-border">
+            <div className="relative h-[400px] rounded-[24px] overflow-hidden shadow-md border border-border">
               <div 
                 className="w-full h-full bg-cover bg-center"
                 style={{ backgroundImage: `url('https://images.unsplash.com/photo-1593693411515-c20261bcad6e?q=80&w=1200&auto=format&fit=crop')` }}
               />
-              <div className="absolute bottom-4 right-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-border text-xs font-semibold text-primary">
+              <div className="absolute bottom-4 right-4 bg-background/95 backdrop-blur-md px-4 py-2 rounded-full border border-border text-xs font-semibold text-primary">
                 Verified Fleet Image
               </div>
             </div>
@@ -55,7 +55,7 @@ export default function HouseBoatsPage() {
                   { title: "Traditional Welcome", desc: "Greeted with fresh tender coconut water upon boarding.", icon: Coffee },
                   { title: "Safety Assured", desc: "Lifesaving jackets, first-aid kits, and fully certified crew onboard.", icon: ShieldCheck }
                 ].map((inc, i) => (
-                  <div key={i} className="flex gap-3 p-4 rounded-2xl border border-border/40 bg-muted/10">
+                  <div key={i} className="flex gap-3 p-4 rounded-[20px] border border-border/45 bg-white dark:bg-zinc-900">
                     <inc.icon className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
                     <div>
                       <h4 className="font-semibold text-foreground text-sm">{inc.title}</h4>
@@ -75,7 +75,7 @@ export default function HouseBoatsPage() {
                   { title: "Premium Houseboat", price: "₹16,000 / Night", details: "AC operates in bedrooms from check-in to check-out. Enhanced menu selections including seafood varieties. Premium lounge." },
                   { title: "Luxury Glass Houseboat", price: "₹24,000 / Night", details: "24-hour full cabin AC. Floor-to-ceiling glass wall design for panoramic vistas. Private deck jacuzzi, candle-lit dinner." }
                 ].map((tier, i) => (
-                  <div key={i} className="p-6 rounded-2xl border border-border bg-background flex flex-col sm:flex-row justify-between sm:items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
+                  <div key={i} className="p-6 rounded-[24px] border border-border bg-white dark:bg-zinc-900 flex flex-col sm:flex-row justify-between sm:items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
                     <div>
                       <h4 className="font-serif text-xl font-bold text-foreground">{tier.title}</h4>
                       <p className="text-sm text-muted-foreground mt-1 max-w-md">{tier.details}</p>
@@ -93,7 +93,7 @@ export default function HouseBoatsPage() {
 
           {/* Sticky Booking Widget */}
           <div className="lg:col-span-4">
-            <div className="sticky top-24 border border-border/80 rounded-3xl p-6 bg-muted/10 backdrop-blur-md shadow-sm space-y-6">
+            <div className="sticky top-24 border border-border bg-white dark:bg-zinc-900 rounded-[24px] p-6 shadow-sm space-y-6">
               <div>
                 <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">Verified Operator Booking</span>
                 <h3 className="text-2xl font-serif font-bold text-foreground mt-1">Book Your Houseboat</h3>
@@ -102,7 +102,7 @@ export default function HouseBoatsPage() {
 
               <div className="space-y-4 pt-2">
                 <Link href="https://wa.me/919747362645" target="_blank" rel="noopener noreferrer">
-                  <Button className="w-full text-base h-12 bg-primary text-white hover:bg-primary/95 transition-all shadow-md shadow-primary/10 cursor-pointer">
+                  <Button className="w-full text-xs h-12 bg-primary text-white hover:bg-primary/95 transition-all shadow-md rounded-full uppercase tracking-wider font-semibold cursor-pointer">
                     Book on WhatsApp
                   </Button>
                 </Link>

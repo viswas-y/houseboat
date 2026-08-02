@@ -22,63 +22,57 @@ export function Header() {
   }, [])
 
   return (
-    <header 
-      className={`fixed left-0 z-50 transition-all duration-300 w-full ${
-        isScrolled 
-          ? "top-4 px-4" 
-          : "top-0 bg-transparent text-white"
-      }`}
-    >
+    <header className="fixed left-0 right-0 top-4 z-50 px-4">
       <div 
-        className={`mx-auto flex items-center justify-between transition-all duration-300 ${
+        className={`mx-auto flex items-center justify-between transition-all duration-300 max-w-5xl backdrop-blur-md rounded-full shadow-sm h-16 px-6 ${
           isScrolled 
-            ? "max-w-5xl bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md rounded-full shadow-lg border border-border/20 text-zinc-900 dark:text-zinc-50 h-16 px-6" 
-            : "w-full text-white h-20 px-4 md:px-6"
+            ? "bg-white/95 dark:bg-zinc-950/95 text-zinc-900 dark:text-zinc-50 border border-border/20 shadow-md" 
+            : "bg-black/10 dark:bg-zinc-900/10 text-white border border-white/10"
         }`}
       >
-        <Link href="/" className="flex items-center gap-2 pl-4 md:pl-8">
-          <span className={`font-space-grotesk text-2xl font-bold tracking-wider uppercase transition-colors duration-300 ${
-            isScrolled ? "text-black" : "text-white"
+        <Link href="/" className="flex items-center gap-2 pl-2">
+          <span className={`text-xl font-bold tracking-tight transition-colors duration-300 ${
+            isScrolled ? "text-foreground" : "text-white"
           }`}>
-            kayal<span className="font-space-grotesk lowercase text-[#86efac]">yathra</span>
+            kayal<span className={isScrolled ? "text-primary" : "text-[#9cd3ff]"}>yathra</span>
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
           <Link href="/house-boats" className={`transition-colors hover:text-primary ${
-            isScrolled ? "text-zinc-700 dark:text-zinc-200" : "text-white/80 hover:text-white"
+            isScrolled ? "text-foreground/80" : "text-white/80 hover:text-white"
           }`}>
             Houseboats
           </Link>
           <Link href="/sharing-houseboat" className={`transition-colors hover:text-primary ${
-            isScrolled ? "text-zinc-700 dark:text-zinc-200" : "text-white/80 hover:text-white"
+            isScrolled ? "text-foreground/80" : "text-white/80 hover:text-white"
           }`}>
             Sharing
           </Link>
           <Link href="/shikara" className={`transition-colors hover:text-primary ${
-            isScrolled ? "text-zinc-700 dark:text-zinc-200" : "text-white/80 hover:text-white"
+            isScrolled ? "text-foreground/80" : "text-white/80 hover:text-white"
           }`}>
             Shikara
           </Link>
           <Link href="/kayaking" className={`transition-colors hover:text-primary ${
-            isScrolled ? "text-zinc-700 dark:text-zinc-200" : "text-white/80 hover:text-white"
+            isScrolled ? "text-foreground/80" : "text-white/80 hover:text-white"
           }`}>
             Kayaking
           </Link>
           <Link href="/gallery" className={`transition-colors hover:text-primary ${
-            isScrolled ? "text-zinc-700 dark:text-zinc-200" : "text-white/80 hover:text-white"
+            isScrolled ? "text-foreground/80" : "text-white/80 hover:text-white"
           }`}>
             Gallery
           </Link>
           <Link href="#contact" className={`transition-colors hover:text-primary ${
-            isScrolled ? "text-zinc-700 dark:text-zinc-200" : "text-white/80 hover:text-white"
+            isScrolled ? "text-foreground/80" : "text-white/80 hover:text-white"
           }`}>
             Contact
           </Link>
         </nav>
         <div className="flex items-center gap-4">
           <Link href="https://wa.me/919747362645" target="_blank" rel="noopener noreferrer">
-            <Button className="hidden md:inline-flex bg-[#22c55e] text-white hover:bg-[#16a34a] border-none rounded-full cursor-pointer shadow-sm">
-              Book on WhatsApp
+            <Button className="hidden md:inline-flex bg-primary text-white hover:bg-primary/95 border-none rounded-full cursor-pointer shadow-md px-6 py-2 text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:scale-105 active:scale-95">
+              Start Exploring
             </Button>
           </Link>
           <Button 
@@ -86,7 +80,7 @@ export function Header() {
             size="icon" 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className={`md:hidden ${
-              isScrolled ? "text-zinc-800 hover:bg-zinc-100 dark:text-white dark:hover:bg-zinc-800" : "text-white hover:bg-white/10"
+              isScrolled ? "text-foreground hover:bg-muted" : "text-white hover:bg-white/10"
             }`}
           >
             <Menu className="h-6 w-6" />
@@ -117,8 +111,8 @@ export function Header() {
             Contact
           </Link>
           <Link href="https://wa.me/919747362645" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="pt-2">
-            <Button className="w-full bg-[#22c55e] text-white hover:bg-[#16a34a] rounded-full py-5">
-              Book on WhatsApp
+            <Button className="w-full bg-primary text-white hover:bg-primary/95 rounded-full py-5 text-xs font-semibold uppercase tracking-wider">
+              Start Exploring
             </Button>
           </Link>
         </div>

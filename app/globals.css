@@ -15,34 +15,33 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   
-  --font-sans: var(--font-barlow-condensed);
-  --font-serif: var(--font-bebas);
-  --font-space-grotesk: var(--font-space-grotesk);
-  --font-bebas: var(--font-bebas);
+  --font-sans: var(--font-bricolage-grotesque);
+  --font-serif: var(--font-bricolage-grotesque);
+  --font-bricolage-grotesque: var(--font-bricolage-grotesque);
 }
 
 :root {
-  --background: #E4EBDF; /* Soft Mint */
-  --foreground: #1D2B1B; /* Deep Forest/Charcoal Green */
-  --primary: #29710A; /* Leaf Green */
+  --background: #ecf2f6; /* Soft Porcelain Blue */
+  --foreground: #030505; /* Night Black */
+  --primary: #2739ff; /* Vibrant Avenora Blue */
   --primary-foreground: #FFFFFF;
-  --secondary: #1F5507; /* Darker Leaf Green */
+  --secondary: #1e1e1e; /* Dark Jungle Green */
   --secondary-foreground: #FFFFFF;
-  --muted: #D3DCD0; /* Muted Soft Mint */
-  --muted-foreground: #4D5E4C; /* Soft Forest Grey */
-  --border: #C6D2C2; /* Mint-tinted Border */
+  --muted: #ebebeb; /* Soft light grey */
+  --muted-foreground: #707070;
+  --border: #dfdfdf;
 }
 
 .dark {
-  --background: #0E1A0C; /* Dark Forest Green background */
-  --foreground: #E4EBDF; /* Soft Mint text */
-  --primary: #469F21; /* Lighter Leaf Green for contrast */
+  --background: #030505; /* Night Black */
+  --foreground: #ecf2f6; /* Soft Porcelain */
+  --primary: #2739ff;
   --primary-foreground: #FFFFFF;
-  --secondary: #29710A; /* Leaf Green */
-  --secondary-foreground: #FFFFFF;
-  --muted: #1B2B19;
-  --muted-foreground: #94A692;
-  --border: #263C24;
+  --secondary: #ebebeb;
+  --secondary-foreground: #030505;
+  --muted: #181818;
+  --muted-foreground: #a0a0a0;
+  --border: #2a2a2a;
 }
 
 body {
@@ -314,3 +313,28 @@ span.tracking-widest {
   margin-bottom: 0.75rem !important;
   letter-spacing: 0.25em !important;
 }
+
+/* Scroll Reveal Classes */
+.reveal-on-scroll {
+  opacity: 0;
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-on-scroll.slide-in-left {
+  transform: translateX(-45px);
+}
+
+.reveal-on-scroll.slide-in-right {
+  transform: translateX(45px);
+}
+
+.reveal-on-scroll.slide-in-up {
+  transform: translateY(45px);
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translate(0) !important;
+}
+

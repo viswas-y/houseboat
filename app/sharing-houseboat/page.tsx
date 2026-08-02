@@ -6,7 +6,7 @@ export default function SharingHouseboatPage() {
   return (
     <div className="flex-1 bg-background text-foreground">
       {/* Banner / Header */}
-      <div className="relative py-24 bg-muted/30 border-b border-border overflow-hidden">
+      <div className="relative pt-32 pb-20 bg-muted/20 border-b border-border overflow-hidden">
         <div className="absolute inset-0 opacity-15 bg-[url('https://images.unsplash.com/photo-1582555172866-f73bb12a2ab4?q=80&w=1200&auto=format&fit=crop')] bg-cover bg-center -z-10" />
         <div className="container mx-auto px-4 md:px-6 space-y-4">
           <Link href="/" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
@@ -26,7 +26,7 @@ export default function SharingHouseboatPage() {
           <div className="lg:col-span-8 space-y-12">
             
             {/* Visual Showcase */}
-            <div className="relative h-[400px] rounded-3xl overflow-hidden shadow-md border border-border">
+            <div className="relative h-[400px] rounded-[24px] overflow-hidden shadow-md border border-border">
               <div 
                 className="w-full h-full bg-cover bg-center"
                 style={{ backgroundImage: `url('https://images.unsplash.com/photo-1582555172866-f73bb12a2ab4?q=80&w=1200&auto=format&fit=crop')` }}
@@ -44,7 +44,7 @@ export default function SharingHouseboatPage() {
             {/* Pricing details */}
             <div className="space-y-6">
               <h3 className="font-serif text-2xl font-bold">Rates & Bed Options</h3>
-              <div className="p-6 rounded-2xl border border-border bg-background flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+              <div className="p-6 rounded-[24px] border border-border bg-white dark:bg-zinc-900 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
                 <div>
                   <h4 className="font-serif text-xl font-bold text-foreground">Double Sharing Cabin</h4>
                   <p className="text-sm text-muted-foreground mt-1 max-w-md">Accommodates 2 adults. En-suite bathroom, queen bed, air conditioning, and complete meal plan included.</p>
@@ -60,15 +60,17 @@ export default function SharingHouseboatPage() {
 
           {/* Booking Widget */}
           <div className="lg:col-span-4">
-            <div className="sticky top-24 border border-border/80 rounded-3xl p-6 bg-muted/10 backdrop-blur-md shadow-sm space-y-6">
+            <div className="sticky top-24 border border-border bg-white dark:bg-zinc-900 rounded-[24px] p-6 shadow-sm space-y-6">
               <div>
                 <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">Shared Cruise Option</span>
                 <h3 className="text-2xl font-serif font-bold text-foreground mt-1">Book Shared Room</h3>
                 <p className="text-xs text-muted-foreground mt-1">Easily book your cabin directly via WhatsApp message.</p>
               </div>
-              <Button className="w-full text-base h-12 bg-primary text-white hover:bg-primary/95 transition-all shadow-md">
-                Book on WhatsApp
-              </Button>
+              <Link href="https://wa.me/919747362645" target="_blank" rel="noopener noreferrer" className="block w-full">
+                <Button className="w-full text-xs h-12 bg-primary text-white hover:bg-primary/95 transition-all shadow-md rounded-full uppercase tracking-wider font-semibold cursor-pointer">
+                  Book on WhatsApp
+                </Button>
+              </Link>
             </div>
           </div>
 

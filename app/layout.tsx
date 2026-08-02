@@ -1,34 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Space_Grotesk, Bebas_Neue, Barlow_Condensed } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 
-const inter = Inter({
-  variable: "--font-inter",
+const bricolageGrotesque = Bricolage_Grotesque({
+  variable: "--font-bricolage-grotesque",
   subsets: ["latin"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-});
-
-const bebas = Bebas_Neue({
-  weight: "400",
-  variable: "--font-bebas",
-  subsets: ["latin"],
-});
-
-const barlowCondensed = Barlow_Condensed({
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-barlow-condensed",
-  subsets: ["latin"],
+  weight: ["300", "400", "500", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -44,7 +23,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} ${spaceGrotesk.variable} ${bebas.variable} ${barlowCondensed.variable} h-full antialiased`}
+      className={`${bricolageGrotesque.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <Header />
@@ -54,7 +33,7 @@ export default function RootLayout({
         <Footer />
 
         {/* Floating Enquiry & WhatsApp Buttons */}
-        <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-4">
+        <div className="fixed bottom-24 md:bottom-6 right-6 z-50 flex flex-col gap-4">
           {/* Enquiry Button */}
           <a 
             href="#contact" 
